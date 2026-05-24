@@ -4,6 +4,7 @@ import helmet from 'helmet';
 import morgan from 'morgan';
 import session from 'express-session';
 import dotenv from 'dotenv';
+import dhRoutes from './routes/dhRoutes.js';
 
 dotenv.config();
 
@@ -38,6 +39,7 @@ app.use(session({
 app.get('/api/health', (req, res) => {
     res.status(200).json({ status: 'success', message: 'OPAQUE API is running smoothly.' });
 });
+app.use('/api/dh', dhRoutes);
 
 // TODO: Import and mount standard routes here
 
